@@ -238,3 +238,24 @@
   html:lang(en) .recap-preview { padding-block: 3px; }
   html:lang(en) #foot { margin-block: 2px 0; }
 }
+
+/* The optional mini-game fills only the empty recap. Original controls,
+   palette and layout are retained when a usual reply appears. */
+.recap-challenge {
+  display:grid; gap:5px; padding:9px 11px;
+  background:#eee7fe; border:2px solid var(--ink); border-radius:12px;
+}
+.recap-challenge h3 { font-size:16px; line-height:1.2; }
+.recap-challenge p { font-size:13px; line-height:1.3; }
+.recap-challenge-choices { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.recap-challenge-choices button { min-height:38px; padding:4px 5px; font-size:13px; font-weight:800; }
+.recap-challenge-choices button:hover { background:var(--yellow); }
+.recap-preview[data-challenge="true"] { display:block; }
+.recap-preview[data-challenge="true"] .recap-buttons {
+  display:flex; flex-wrap:wrap; gap:5px; margin-top:5px;
+}
+.recap-preview[data-challenge="true"] .recap-buttons button { flex:1 0 auto; min-height:38px; }
+.recap-preview[data-challenge="true"] .recap-retry { background:#eee7fe; }
+@media (max-width: 710px) {
+  .recap-challenge-choices button,.recap-preview[data-challenge="true"] .recap-buttons button { min-height:44px; }
+}
