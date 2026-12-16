@@ -6,13 +6,16 @@
   <meta name="theme-color" content="#FFE84A">
   <meta name="description" content="A tiny money game. Split 10,000 pretend coins, handle three surprises and see how much stays in savings. No sign-up or real salary.">
   <title>Payday Sandbox · Wallet Persona</title>
-  <link rel="stylesheet" href="css/recap.css?v=c934d1f8">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/payday.css">
+  <link rel="stylesheet" href="css/recap.css?v=1f4aed94">
 </head>
 <body class="payday-workbench">
   <header class="mast">
     <a id="back" href="index.html">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="m10 4-4 4 4 4"/>
+      <svg width="38" height="36" viewBox="0 0 44 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+        <path fill="#fff" d="M5 14 30 3l5 14H7Z"/><rect x="4" y="11" width="34" height="25" rx="5" fill="#B8F36B"/>
+        <path d="M40 19H28a5 5 0 0 0 0 10h12Z" fill="#FF91C3"/><path d="M28 24h3"/>
       </svg>
       <span id="back-label">Wallet quiz (中文)</span>
     </a>
@@ -21,7 +24,7 @@
   <main>
     <div class="game-head">
       <div class="intro">
-        <h1><span data-zh="发薪日">Payday</span><span class="title-second" data-zh="沙盘"> Sandbox</span></h1>
+        <h1><span data-zh="发薪日">Payday</span> <em data-zh="沙盘">Sandbox</em></h1>
         <p data-zh="分配 10,000 枚虚拟币，付清两笔开销，再保住储蓄目标。">Split 10,000 play coins. Cover both costs and hit your savings goal.</p>
       </div>
       <nav id="levels" aria-label="Challenges">
@@ -31,8 +34,7 @@
       </nav>
     </div>
     <div class="board">
-      <section class="allocation ledger-panel" aria-labelledby="budget-heading">
-        <div class="panel-heading"><h2 id="budget-heading"><span class="step-mark" aria-hidden="true">01</span><span data-zh="预算分配">Budget split</span></h2></div>
+      <section class="allocation" aria-labelledby="plan-title">
         <div class="toolbar">
           <label for="persona" id="plan-title" data-zh="起始方案">Starting plan</label>
           <select id="persona">
@@ -42,7 +44,6 @@
             <option value="negotiator" data-zh="涨薪谈判王">Negotiator</option>
           </select>
         </div>
-        <p class="allocated" data-zh="已分配 10,000 / 10,000 枚">Allocated 10,000 / 10,000 coins</p>
         <div class="split" aria-hidden="true">
           <span class="needs"></span><span class="save"></span><span class="fun"></span>
         </div>
@@ -102,16 +103,15 @@
         </div>
       </section>
 
-      <section class="receipt ledger-panel" aria-labelledby="receipt-heading">
-        <div class="panel-heading"><h2 id="receipt-heading"><span class="step-mark" aria-hidden="true">02</span><span data-zh="模拟账单">Mock bill receipt</span></h2></div>
-        <div class="illustration" hidden aria-hidden="true">
+      <section class="receipt" aria-labelledby="story">
+        <div class="illustration" aria-hidden="true">
           <img id="scene" src="art/train.svg" alt="" width="480" height="132">
         </div>
         <div class="paper">
-          <h3 id="story" tabindex="-1"></h3>
+          <h2 id="story" tabindex="-1"></h2>
           <p id="context"></p>
           <table class="bill">
-            <caption class="recap-sr" data-zh="模拟账单">Mock bill receipt</caption>
+            <caption data-zh="模拟账单">Mock bill receipt</caption>
             <thead>
               <tr>
                 <th scope="col" data-zh="开销">Bill</th>
@@ -154,6 +154,6 @@
   <noscript>Turn on JavaScript to play. 请启用 JavaScript 后体验。</noscript>
   <script src="js/payday-model.js"></script>
   <script src="js/payday.js"></script>
-  <script defer src="js/recap.bundle.js?v=440fbc38"></script>
+  <script defer src="js/recap.bundle.js"></script>
 </body>
 </html>
