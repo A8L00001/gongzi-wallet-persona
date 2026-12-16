@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFE84A">
+  <meta name="description" content="A tiny money game. Split 10,000 pretend coins, handle three surprises and see how much stays in savings. No sign-up or real salary.">
+  <title>Payday Sandbox · Wallet Persona</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/payday.css">
+</head>
+<body>
+  <header class="mast">
+    <a id="back" href="index.html">
+      <svg width="38" height="36" viewBox="0 0 44 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+        <path fill="#fff" d="M5 14 30 3l5 14H7Z"/><rect x="4" y="11" width="34" height="25" rx="5" fill="#B8F36B"/>
+        <path d="M40 19H28a5 5 0 0 0 0 10h12Z" fill="#FF91C3"/><path d="M28 24h3"/>
+      </svg>
+      <span id="back-label">Wallet quiz (中文)</span>
+    </a>
+    <button id="language" type="button" lang="zh-CN">中文</button>
+  </header>
+  <main>
+    <div class="intro">
+      <h1><span data-zh="发薪日">Payday</span> <em data-zh="沙盘">Sandbox</em></h1>
+      <p data-zh="分配 10,000 枚虚拟币，付清两笔开销，再保住储蓄目标。">Split 10,000 play coins. Cover both costs and hit your savings goal.</p>
+    </div>
+    <nav id="levels" aria-label="Challenges">
+      <button type="button"><span>01</span> <b data-zh="末班车">Last train</b></button>
+      <button type="button"><span>02</span> <b data-zh="碎屏了">Cracked screen</b></button>
+      <button type="button"><span>03</span> <b data-zh="交换礼物">Gift swap</b></button>
+    </nav>
+    <div class="board">
+      <section class="allocation" aria-labelledby="plan-title">
+        <div class="toolbar">
+          <label for="persona" id="plan-title" data-zh="起始方案">Starting plan</label>
+          <select id="persona">
+            <option value="planner" data-zh="财富规划师">Planner</option>
+            <option value="moon" data-zh="月光冲锋员">Big Spender</option>
+            <option value="saver" data-zh="存钱守护者">Super Saver</option>
+            <option value="negotiator" data-zh="涨薪谈判王">Negotiator</option>
+          </select>
+        </div>
+        <div class="split" aria-hidden="true">
+          <span class="needs"></span><span class="save"></span><span class="fun"></span>
+        </div>
+        <div class="envelope needs">
+          <label for="needs"><i aria-hidden="true"></i><span data-zh="日常开支">Essentials</span></label>
+          <strong id="needs-value"></strong>
+          <input type="range" id="needs" min="0" max="10000" step="100" value="5000" aria-describedby="needs-target">
+          <span id="needs-target"></span>
+        </div>
+        <div class="envelope save">
+          <label for="save"><i aria-hidden="true"></i><span data-zh="储蓄">Savings</span></label>
+          <strong id="save-value"></strong>
+          <input type="range" id="save" min="0" max="10000" step="100" value="2000" aria-describedby="save-target">
+          <span id="save-target"></span>
+        </div>
+        <div class="envelope fun">
+          <label for="fun"><i aria-hidden="true"></i><span data-zh="自由消费">Fun money</span></label>
+          <strong id="fun-value"></strong>
+          <input type="range" id="fun" min="0" max="10000" step="100" value="3000" aria-describedby="fun-target">
+          <span id="fun-target"></span>
+        </div>
+        <div class="adjust">
+          <p data-zh="拖动一项，另外两项自动调节，总额不变。">Move a slider. The others adjust to keep the total at 10,000.</p>
+          <button type="button" id="reset" data-zh="↺ 重置本关">↺ Reset split</button>
+        </div>
+      </section>
+
+      <section class="receipt" aria-labelledby="story">
+        <div class="illustration" aria-hidden="true">
+          <img id="scene" src="art/train.svg" alt="" width="480" height="132">
+        </div>
+        <div class="paper">
+          <h2 id="story" tabindex="-1"></h2>
+          <p id="context"></p>
+          <p class="rule" data-zh="两个钱包不能互借。缺口只能用储蓄补，最多取 1,000 枚。">The two spending pots stay separate. Only savings can cover gaps, up to 1,000 coins.</p>
+          <div class="tally" role="status" aria-atomic="true">
+            <p><span data-zh="动用储蓄">Taken from savings</span><b id="spent"></b></p>
+            <p><span data-zh="剩余储蓄">Savings left</span><b id="saved"></b></p>
+            <p class="comparison" id="comparison"></p>
+            <p id="outcome"></p>
+          </div>
+          <button type="button" id="next"></button>
+        </div>
+      </section>
+    </div>
+    <footer id="foot" data-zh="仅供娱乐，不构成理财建议。沙盘不保存数据，也不需要你的真实工资。">Just a game, not financial advice. No real salary required. Your split stays in this tab.</footer>
+  </main>
+  <noscript>Turn on JavaScript to play. 请启用 JavaScript 后体验。</noscript>
+  <script src="js/payday-model.js"></script>
+  <script src="js/payday.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+/* Same ink, paper, dots and bright envelopes as the original quiz. */
+body { padding: 0 24px; }
+main, .mast { position: relative; max-width: 980px; margin: auto; }
+.mast, .mast a, .toolbar, .adjust, .tally p, #levels, #levels button, .envelope label {
+  display: flex;
+  align-items: center;
+}
+.mast, .toolbar, .adjust, .tally p { justify-content: space-between; gap: 10px; }
+.mast { padding: 20px 0 0; }
+.mast a { gap: 8px; font-weight: 850; text-decoration: none; color: var(--ink); }
+.mast a:hover { text-decoration: underline; }
+button, select {
+  font: inherit;
+  color: var(--ink);
+  border: 2.5px solid;
+  border-radius: 14px;
+  background: var(--paper);
+  padding: 7px 15px;
+  min-height: 42px;
+  cursor: pointer;
+}
+button { transition: transform .15s; }
+button:hover { transform: translateY(-2px); }
+button:active { transform: translateY(1px); }
+#language { border-radius: 99px; box-shadow: 3px 3px 0; }
+.intro { text-align: center; margin: 10px 0 22px; }
+.intro h1 {
+  font-size: clamp(42px, 7vw, 78px);
+  font-weight: 1000;
+  line-height: 1.09;
+  letter-spacing: -.065em;
+}
+.intro em {
+  display: inline-block;
+  padding-right: .07em;
+  transform: rotate(-3deg);
+  color: var(--paper);
+  -webkit-text-stroke: .065em var(--ink);
+  paint-order: stroke fill;
+  text-shadow: .052em .055em var(--ink);
+}
+.intro p { margin: 14px auto 0; font-weight: 650; font-size: 17px; }
+html:lang(zh) .intro h1 { letter-spacing: .01em; }
+#levels { justify-content: center; gap: 10px; margin: 0 auto 22px; }
+#levels button {
+  gap: 8px;
+  padding: 8px 15px;
+  font-size: 15px;
+  border-radius: 99px;
+  background: var(--paper);
+  white-space: nowrap;
+}
+#levels button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: white; }
+#levels span { font: bold 14px monospace; }
+#levels [aria-pressed=true] span { color: var(--yellow); }
+.board {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 28px;
+}
+.board section {
+  background: var(--paper);
+  border: 3px solid;
+  border-radius: 26px;
+  box-shadow: 7px 7px 0;
+  min-width: 0;
+}
+.allocation { display: flex; flex-direction: column; justify-content: space-between; padding: 26px 30px; gap: 16px; }
+.toolbar label { font-size: 20px; font-weight: 850; letter-spacing: -.02em; }
+select { background: #e1d7ff; font-size: 16px; padding: 8px; max-width: 60%; }
+.split { display: flex; height: 24px; border-radius: 16px; overflow: hidden; border: 2px solid; }
+.split span { background: var(--color); box-shadow: 2px 0 var(--ink); }
+.split span:first-child { z-index: 2; }
+.split span:nth-child(2) { z-index: 1; }
+.needs { --color: #7095ff; }
+.save { --color: var(--green); }
+.fun { --color: #ff77b7; }
+.envelope {
+  display: grid;
+  gap: 2px 16px;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  font-size: 18px;
+}
+.envelope label { gap: 9px; font-weight: 800; }
+.envelope i {
+  height: 16px; width: 16px;
+  background: var(--color);
+  border-radius: 50%;
+  border: 2px solid;
+}
+.envelope strong { text-align: right; font-size: 26px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.envelope > span { color: #544f46; text-align: right; font-size: 14px; font-weight: 650; min-width: 92px; }
+input[type=range] {
+  --rail: linear-gradient(to right, var(--color) var(--progress), #f1eee4 var(--progress));
+  appearance: none;
+  background: transparent;
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  margin: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+input::-webkit-slider-runnable-track { height: 13px; border-radius: 20px; border: 2px solid var(--ink); background: var(--rail); }
+input::-moz-range-track { height: 9px; border-radius: 20px; border: 2px solid var(--ink); background: var(--rail); }
+input::-webkit-slider-thumb {
+  appearance: none; width: 27px; height: 27px;
+  border-radius: 50%; border: 3px solid var(--ink);
+  background: var(--color); box-shadow: 2px 2px 0 var(--ink); margin-top: -9px;
+}
+input::-moz-range-thumb {
+  width: 21px; height: 21px;
+  border-radius: 50%; border: 3px solid var(--ink);
+  background: var(--color); box-shadow: 2px 2px 0 var(--ink);
+}
+.adjust { border-top: 2px dashed #b4ae9a; padding-top: 14px; }
+.adjust p, .paper p.rule { color: #524e45; font-size: 14px; line-height: 1.45; font-weight: 550; }
+#reset { flex: none; font-size: 15px; border: 0; text-decoration: underline; text-underline-offset: 4px; padding: 4px; }
+.receipt { overflow: hidden; display: flex; flex-direction: column; }
+.illustration { background: #abcaff; border-bottom: 3px solid; }
+.illustration img { width: 100%; height: auto; }
+.paper { padding: 15px 25px 23px; display: flex; flex: 1; flex-direction: column; gap: 7px; }
+.paper h2 { font-size: 28px; letter-spacing: -.045em; font-weight: 900; line-height: 1.16; }
+#context { font-size: 16px; font-weight: 620; line-height: 1.4; }
+.tally { border-top: 2px dashed #b4ae9a; padding-top: 8px; margin-top: auto; font-variant-numeric: tabular-nums; }
+.tally p { font-weight: 650; }
+.tally b { font-size: 18px; }
+.tally p:nth-child(2), #saved { font-weight: 900; font-size: 24px; line-height: 1.2; letter-spacing: -.03em; }
+.tally .comparison { justify-content: flex-end; font-size: 14px; color: #524e45; margin-top: 3px; }
+#outcome {
+  justify-content: center;
+  font-size: 15px;
+  text-align: center;
+  margin: 10px auto 6px;
+  padding: 6px 10px;
+  background: #ffd4e8;
+  border-radius: 10px;
+  font-weight: 800;
+}
+#outcome.success { background: var(--green); }
+#next { min-height: 49px; color: white; background: var(--ink); border-color: var(--ink); font-weight: 800; }
+#next:hover { color: var(--yellow); }
+footer { margin: 22px 0 25px; font-weight: 600; font-size: 14px; text-align: center; }
+@media (max-width: 850px) {
+  body { padding: 0 17px; }
+  .board { gap: 18px; }
+  .allocation, .paper { padding: 18px; }
+  .toolbar label { font-size: 17px; }
+  .envelope { font-size: 16px; gap: 0 7px; }
+  .envelope strong { font-size: 21px; }
+}
+@media (max-width: 710px) {
+  main, .mast { max-width: 510px; }
+  .mast { padding-top: 12px; font-size: 14px; }
+  #language { padding: 5px 12px; }
+  .intro { margin: 18px 0 15px; }
+  .intro h1 { font-size: clamp(31px, 9.35vw, 50px); }
+  .intro p { margin-top: 10px; font-size: 15px; line-height: 1.32; max-width: 25em; }
+  #levels { gap: 5px; margin-bottom: 14px; }
+  #levels button { flex: 1; flex-direction: column; gap: 3px; padding: 6px 3px; border-radius: 13px; font-size: 13px; line-height: 1.25; }
+  #levels span { font-size: 12px; }
+  .board { grid-template-columns: 1fr; }
+  .board section { border-radius: 19px; box-shadow: 4px 4px 0; }
+  .allocation { gap: 9px; padding: 14px 16px; }
+  .split { height: 16px; }
+  .envelope input { height: 36px; }
+  .envelope > span { min-width: 82px; font-size: 13px; }
+  .adjust { padding-top: 7px; }
+  .adjust p, .paper p.rule, footer { font-size: 13px; }
+  .illustration img { max-height: 92px; object-fit: cover; }
+  .paper h2 { font-size: 24px; }
+  .paper { gap: 9px; }
+  #context { font-size: 15px; }
+  footer { margin-top: 18px; }
+}
+@media (max-width: 360px) {
+  .toolbar label, .envelope { font-size: 14px; }
+  #levels button { font-size: 11px; }
+  .allocation, .paper { padding: 12px; }
+}
