@@ -8,11 +8,23 @@
   const tabs = Array.from(byId('levels').querySelectorAll('button'));
   const translations = Array.from(document.querySelectorAll('[data-zh]'),
     el => ({ el, en: el.textContent, zh: el.dataset.zh }));
-  const [lang, id] = location.hash.slice(1).split('/');
+  // Versioned, public puzzle starts. These are fictional and are the
+  // only values a share link can reference; no state is decoded from it.
+  const puzzle = (start, amount, to, from) => Object.freeze({
+    start: Object.freeze(start), amount, to, from: Object.freeze(from)
+  });
+  const playPuzzles = Object.freeze({
+    train: puzzle({ needs: 5000, save: 2000, fun: 3000 }, 100, 'fun', ['needs', 'save']),
+    phone: puzzle({ needs: 6300, save: 2500, fun: 1200 }, 300, 'needs', ['save', 'fun']),
+    gift: puzzle({ needs: 4000, save: 3900, fun: 2100 }, 500, 'fun', ['needs', 'save'])
+  });
+  const [lang, id, version, sharedId, extra] = location.hash.slice(1).split('/');
+  const shared = extra === undefined && (lang === 'zh' || lang === 'en')
+    && id === 'play' && version === '1' && Object.hasOwn(playPuzzles, sharedId) ? sharedId : null;
   const fromQuiz = Array.from(options.options).some(option => option.value === id);
   const initialId = fromQuiz ? id : 'planner';
   let chinese = lang === 'zh';
-  let index = 0;
+  let index = shared ? challenges.findIndex(challenge => challenge.id === shared) : 0;
   let transferFeedback = null;
   const bucketNames = {
     needs: ['essentials', '日常开支'],
@@ -23,7 +35,10 @@
   const coins = value => value.toLocaleString('en-US');
 
   // Each challenge keeps its own split until this tab is refreshed.
-  const rounds = challenges.map(() => ({ persona: initialId, plan: preset(initialId) }));
+  const rounds = challenges.map(({ id }) => ({
+    persona: initialId,
+    plan: id === shared ? { ...playPuzzles[id].start } : preset(initialId)
+  }));
   const result = i => settle(rounds[i].plan, challenges[i]);
 
   // Read-only snapshot for the experimental UI. A preview cannot mutate the
@@ -41,12 +56,20 @@
     recapSnapshot = Object.freeze({
       revision: recapRevision, index, chinese,
       plan: Object.freeze({ ...round.plan }),
-      challenge: Object.freeze({ ...challenges[index] })
+      challenge: Object.freeze({ ...challenges[index] }),
+      puzzle: playPuzzles[challenges[index].id]
     });
     window.dispatchEvent(new Event('payday:recap-update'));
   }
   window.PaydayRecap = Object.freeze({
     read: () => recapSnapshot,
+    loadPuzzle(revision, id) {
+      if (revision !== recapRevision || challenges[index].id !== id || !Object.hasOwn(playPuzzles, id)) return false;
+      rounds[index].plan = { ...playPuzzles[id].start };
+      transferFeedback = null;
+      draw();
+      return true;
+    },
     apply(revision, from, to, amount) {
       if (revision !== recapRevision) return false;
       const round = rounds[index];

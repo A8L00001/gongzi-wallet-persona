@@ -259,3 +259,16 @@
 @media (max-width: 710px) {
   .recap-challenge-choices button,.recap-preview[data-challenge="true"] .recap-buttons button { min-height:44px; }
 }
+
+/* A compact shared activity row; no new graphic or separate large panel. */
+.recap-play-tools { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:3px 6px; }
+.recap-stamps { display:flex; align-items:center; gap:3px; font-size:12px; }
+.recap-stamps strong { margin-right:3px; white-space:nowrap; }
+.recap-stamp { width:23px; height:23px; border:1.5px dashed var(--ink); border-radius:50%; display:grid; place-items:center; }
+.recap-stamp[data-earned="true"] { background:var(--green); border-style:solid; font-weight:900; }
+.recap-copy,.recap-load { min-height:34px; padding:2px 6px; font-size:12px; font-weight:800; }
+.recap-copy { background:#eee7fe; }
+.recap-load { justify-self:start; background:var(--green); }
+.recap-shared-link { flex:1 1 100%; display:grid; gap:2px; min-width:0; }
+.recap-shared-link input { width:100%; min-width:0; border:1.5px solid var(--ink); border-radius:8px; padding:3px 6px; font:inherit; font-size:12px; }
+@media (max-width:710px) { .recap-copy,.recap-load { min-height:44px; } }
