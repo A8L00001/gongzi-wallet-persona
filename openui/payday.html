@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="css/payday.css">
   <link rel="stylesheet" href="css/recap.css">
 </head>
-<body>
+<body class="payday-workbench">
   <header class="mast">
     <a id="back" href="index.html">
       <svg width="38" height="36" viewBox="0 0 44 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
@@ -22,15 +22,17 @@
     <button id="language" type="button" lang="zh-CN">中文</button>
   </header>
   <main>
-    <div class="intro">
-      <h1><span data-zh="发薪日">Payday</span> <em data-zh="沙盘">Sandbox</em></h1>
-      <p data-zh="分配 10,000 枚虚拟币，付清两笔开销，再保住储蓄目标。">Split 10,000 play coins. Cover both costs and hit your savings goal.</p>
+    <div class="game-head">
+      <div class="intro">
+        <h1><span data-zh="发薪日">Payday</span> <em data-zh="沙盘">Sandbox</em></h1>
+        <p data-zh="分配 10,000 枚虚拟币，付清两笔开销，再保住储蓄目标。">Split 10,000 play coins. Cover both costs and hit your savings goal.</p>
+      </div>
+      <nav id="levels" aria-label="Challenges">
+        <button type="button"><span>01</span> <b data-zh="末班车">Last train</b></button>
+        <button type="button"><span>02</span> <b data-zh="碎屏了">Cracked screen</b></button>
+        <button type="button"><span>03</span> <b data-zh="交换礼物">Gift swap</b></button>
+      </nav>
     </div>
-    <nav id="levels" aria-label="Challenges">
-      <button type="button"><span>01</span> <b data-zh="末班车">Last train</b></button>
-      <button type="button"><span>02</span> <b data-zh="碎屏了">Cracked screen</b></button>
-      <button type="button"><span>03</span> <b data-zh="交换礼物">Gift swap</b></button>
-    </nav>
     <div class="board">
       <section class="allocation" aria-labelledby="plan-title">
         <div class="toolbar">
@@ -133,7 +135,7 @@
               </tr>
             </tbody>
           </table>
-          <p class="rule" data-zh="先用各自的钱包付。储蓄最多补 1,000 枚，先补日常，再补自由消费。">Each bill uses its own pot first. Savings cover up to 1,000 coins total, essentials first.</p>
+          <p class="rule" data-zh="先用各自的钱包付。储蓄最多补 1,000 枚，日常优先。">Use each bill’s own pot first. Savings top-up: 1,000 max, essentials first.</p>
           <p id="bill-note" class="rule"></p>
           <div class="tally" role="status" aria-atomic="true">
             <p><span data-zh="动用储蓄">Taken from savings</span><b id="spent"></b></p>
@@ -142,11 +144,11 @@
             <p id="outcome"></p>
           </div>
           <button type="button" id="next"></button>
-          <a class="recap-jump" href="#payday-recap" data-zh="只改一笔，试试看 ↓">Try one change ↓</a>
+          <a class="recap-jump" href="#payday-recap" data-zh="去试算一笔">Try one move</a>
         </div>
       </section>
+      <div id="payday-recap"></div>
     </div>
-    <div id="payday-recap"></div>
     <footer id="foot" data-zh="仅供娱乐，不构成理财建议。沙盘不保存数据，也不需要你的真实工资。">Just a game, not financial advice. No real salary required. Your split stays in this tab.</footer>
   </main>
   <noscript>Turn on JavaScript to play. 请启用 JavaScript 后体验。</noscript>
