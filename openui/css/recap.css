@@ -1,0 +1,78 @@
+/* New experiment only; it inherits the v2 game's ink, paper and envelopes. */
+.recap-jump {
+  align-self: center;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  padding: 5px 0 3px;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+#payday-recap { margin-top: 26px; scroll-margin: 12px; }
+.payday-recap {
+  background: var(--paper); border: 3px solid var(--ink); border-radius: 24px;
+  box-shadow: 6px 6px 0 var(--ink); padding: 20px 25px;
+  display: grid; gap: 10px;
+}
+.recap-heading { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.recap-heading h2 { font-size: clamp(24px, 5vw, 32px); font-weight: 900; line-height: 1.2; letter-spacing: -.025em; }
+.recap-heading p { font-size: 15px; color: #524e45; }
+.recap-tag {
+  flex-shrink: 0; background: #eee7fe; border: 2px solid var(--ink); border-radius: 99px;
+  padding: 4px 8px; font-size: 12px; font-weight: 800; text-align: center;
+}
+.recap-composer { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 2px; }
+.recap-composer input {
+  font: inherit; color: var(--ink); font-size: 16px; min-width: 0;
+  padding: 8px 12px; border: 2px solid var(--ink); border-radius: 12px; background: white;
+}
+.recap-composer button { background: var(--yellow); min-height: 44px; font-weight: 850; }
+.recap-privacy { color: #524e45; font-size: 13px; line-height: 1.35; }
+.recap-thread { border-top: 2px dashed #b4ae9a; display: grid; gap: 9px; padding-top: 10px; }
+.recap-message {
+  justify-self: end; background: #eee7fe; border: 1px solid var(--ink);
+  border-radius: 14px 14px 2px; max-width: 96%; overflow-wrap: anywhere; padding: 6px 11px;
+}
+.recap-message b { font-size: 12px; margin-right: 4px; }
+.recap-speaker { font-size: 12px; color: #524e45; font-weight: 850; }
+.recap-explanation { font-size: 16px; line-height: 1.38; margin-top: 2px; font-weight: 650; }
+.recap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 9px; }
+.recap-card {
+  display: flex; flex-direction: column; gap: 8px; background: #fff;
+  border: 2px solid var(--ink); padding: 12px; border-radius: 13px;
+}
+.recap-card[data-selected="true"] { background: #f5ffe7; box-shadow: 3px 3px 0 var(--ink); }
+.recap-card h3 { font-size: 16px; font-weight: 800; line-height: 1.25; }
+.recap-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+.recap-facts dt { color: #524e45; line-height: 1.2; font-size: 12px; }
+.recap-facts dd { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 850; font-variant-numeric: tabular-nums; }
+.recap-verdict { align-self: flex-start; padding: 3px 6px; font-size: 12px; border-radius: 7px; font-weight: 750; background: #ffe4f0; }
+.recap-verdict[data-met="true"], .recap-confirm { background: var(--green); }
+.recap-pick { font-size: 14px; align-self: flex-start; margin-top: auto; font-weight: 800; padding: 4px 8px; min-height: 44px; }
+.recap-preview, .recap-applied { padding: 10px 12px; border-radius: 12px; border: 2px solid var(--ink); background: #edf6ff; }
+.recap-applied { background: #e2f8ce; }
+.recap-preview p { margin-top: 5px; line-height: 1.34; }
+.recap-buttons { display: flex; gap: 7px; margin-top: 8px; }
+.recap-buttons button { min-height: 44px; font-size: 14px; font-weight: 800; padding: 4px 9px; }
+.recap-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 550px) {
+  .payday-recap { padding: 13px 14px; border-radius: 19px; box-shadow: 4px 4px 0 var(--ink); }
+  .recap-heading { align-items: start; }
+  .recap-tag { max-width: 96px; line-height: 1.15; }
+  .recap-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.recap-example {
+  justify-self: start; display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px 9px;
+  border-radius: 11px; padding: 4px 8px; min-height: 44px; text-align: left;
+  max-width: 100%; font-size: 13px; background: #eee7fe; line-height: 1.35;
+}
+.recap-example span { color: #524e45; }
+.recap-grid[data-mode="precise"] { grid-template-columns: minmax(0, 1fr); }
+.recap-grid[data-mode="precise"] .recap-facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 8px;
+}
+.recap-amount strong { font: inherit; }
+.recap-before, .recap-arrow { color: #524e45; font-weight: 650; }
+.recap-grid[data-mode="precise"] .recap-amount { font-size: clamp(13px, 3.6vw, 17px); }
+.recap-verdict[data-outcome="worse"] { background: #ffd4de; color: #7c1031; }
