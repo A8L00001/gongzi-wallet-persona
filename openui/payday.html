@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/payday.css">
   <link rel="stylesheet" href="css/recap.css?v=ae8879c9">
+  <link rel="stylesheet" href="css/arcade.css?v=1e3b0882">
 </head>
 <body class="payday-workbench">
   <header class="mast">
@@ -19,6 +20,21 @@
       </svg>
       <span id="back-label">Wallet quiz (中文)</span>
     </a>
+    <button class="arcade-short" type="button" aria-haspopup="dialog" aria-controls="arcade" hidden>
+      <svg width="31" height="25" aria-hidden="true">
+        <symbol id="arcade-pad" viewBox="0 0 86 68">
+          <g fill="none" stroke="#101010" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m8 14 6 5M19 5l3 7M76 6l-6 8M43 22c-6-20 13-5 13-18"/>
+            <path fill="#ff91c3" d="M26 20h33q12 0 16 13l7 21q1 10-11 10L58 52H28L15 64Q2 65 4 53l7-21q3-12 15-12Z"/>
+            <path fill="white" d="M26 16h33q12 0 16 13l6 19q2 13-11 11L58 47H28L16 59Q3 61 5 48l6-19q3-13 15-13Z"/>
+            <path d="M20 33h15m-7.5-7.5v15" stroke-width="6"/>
+            <circle cx="53" cy="36" r="5" fill="#ffe84a"/><circle cx="65" cy="28" r="5" fill="#ff91c3"/>
+          </g>
+        </symbol>
+        <use href="#arcade-pad"/>
+      </svg>
+      <span data-zh="游乐场">Arcade</span>
+    </button>
     <button id="language" type="button" lang="zh-CN">中文</button>
   </header>
   <main>
@@ -147,13 +163,66 @@
           <a class="recap-jump" href="#payday-recap" data-zh="去试算一笔">Try one move</a>
         </div>
       </section>
-      <div id="payday-recap"></div>
+      <div class="arcade-column">
+        <div id="payday-recap"></div>
+        <button class="arcade-open" type="button" aria-haspopup="dialog" aria-controls="arcade" hidden>
+          <svg width="86" height="68" aria-hidden="true"><use href="#arcade-pad"/></svg>
+          <span><strong data-zh="钱包游乐场">Wallet Arcade</strong><small data-zh="逛摊淘宝 · 小票破案 · 合租盲选">Shop, solve a case or play in pairs.</small></span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
     </div>
     <footer id="foot" data-zh="仅供娱乐，不构成理财建议。仅在本机保存印章，不保存预算，也不需要真实工资。">Just a game, not financial advice. No real salary required. Only stamps are saved on this device.</footer>
   </main>
+  <dialog id="arcade" aria-labelledby="arcade-title" aria-describedby="arcade-note">
+    <div class="arcade-bar">
+      <button type="button" id="arcade-back" hidden data-zh="← 选游戏">← Games</button>
+      <svg class="arcade-pad" width="54" height="44" aria-hidden="true"><use href="#arcade-pad"/></svg>
+      <h2 id="arcade-title" tabindex="-1" autofocus data-zh="钱包游乐场">Wallet Arcade</h2>
+      <button type="button" id="arcade-close"><span aria-hidden="true">×</span><span class="recap-sr" data-zh="关闭">Close</span></button>
+    </div>
+    <div id="arcade-menu">
+      <button type="button" data-game="market">
+        <svg viewBox="0 0 84 72" aria-hidden="true">
+          <path fill="#ffbcdf" d="M14 23h56v41H14z"/><path fill="#fff" d="M21 31h42v18H21z"/>
+          <path d="M25 49q0-13 8-13t8 13" fill="#b8f36b"/><path d="M50 48V36h10v12" fill="#9bb5ff"/>
+          <path fill="#ffe84a" d="M10 48h64v8H10z"/>
+          <path fill="white" d="M15 9h54l9 15c0 11-14 11-14 0 0 11-15 11-15 0 0 11-14 11-14 0 0 11-15 11-15 0 0 11-14 11-14 0Z"/>
+          <path fill="#ff75b9" d="M15 9h11l-6 15c0 11-14 11-14 0Zm21 0h12l1 15c0 11-14 11-14 0Zm22 0h11l9 15c0 11-14 11-14 0Z"/>
+        </svg>
+        <span><strong data-zh="周末跳蚤市场">Flea Market</strong><small data-zh="带上 500 币逛 5 个摊，拼出隐藏组合。">Five stalls, 500 coins. Find a secret combo.</small></span>
+      </button>
+      <button type="button" data-game="detective">
+        <svg viewBox="0 0 84 72" aria-hidden="true">
+          <path fill="white" d="M15 6l7 5 7-5 7 5 7-5 7 5 7-5v55l-7-5-7 5-7-5-7 5-7-5-7 5Z"/>
+          <path d="M24 20h21m-21 9h11m-11 9h13m-13 9h8"/>
+          <path d="m58 44 16 15q5 6-2 9L52 51Z" fill="#ff91c3"/>
+          <circle cx="49" cy="38" r="17" fill="#9bb5ff"/><circle cx="49" cy="38" r="12" fill="#fff"/>
+          <path d="M49 32v7m0 5v.2" stroke-width="4"/>
+        </svg>
+        <span><strong data-zh="小票侦探">Receipt Detective</strong><small data-zh="6 张小票，揪出每一笔被多扣的钱。">Spot the overcharge on six receipts.</small></span>
+      </button>
+      <button type="button" data-game="roommate">
+        <svg viewBox="0 0 84 72" aria-hidden="true">
+          <path fill="#ffe84a" d="M11 30h62v33H11Z"/>
+          <path fill="#ff91c3" d="M5 30 42 5l18 12V8h10v16l9 6-5 8-32-22L10 38Z"/>
+          <circle cx="28" cy="44" r="14" fill="white"/><path d="M23 42v2m10-2v2m-8 5q3 3 6 0"/>
+          <rect x="43" y="30" width="26" height="28" rx="8" fill="#9bb5ff"/>
+          <path d="M50 42v2m11-2v2m-8 5q3 3 6 0M6 63h72"/>
+        </svg>
+        <span><strong data-zh="合租默契局">Roommate Match</strong><small data-zh="两人轮流盲选用品，看看会不会撞单。">Pass the screen. Can you cover both needs?</small></span>
+      </button>
+    </div>
+    <div id="arcade-stage" hidden></div>
+    <p id="arcade-note" data-zh="只玩虚拟币，不改沙盘预算。刷新后重新开始。">Play coins only. Your budget stays put. Reload to reset.</p>
+  </dialog>
   <noscript>Turn on JavaScript to play. 请启用 JavaScript 后体验。</noscript>
   <script src="js/payday-model.js"></script>
   <script src="js/payday.js?v=499fc340"></script>
   <script defer src="js/recap.bundle.js?v=34bf1620"></script>
+  <script defer src="js/market.js?v=e9675992"></script>
+  <script defer src="js/detective.js?v=0242e423"></script>
+  <script defer src="js/roommate.js?v=1ff19175"></script>
+  <script defer src="js/arcade.js?v=3194b61b"></script>
 </body>
 </html>
